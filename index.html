@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Blog Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>📝 BlogHub</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+                <li><a href="#" data-page="create" class="nav-link">Create Post</a></li>
+                <li><a href="#" data-page="analytics" class="nav-link">Analytics</a></li>
+                <li><a href="#" data-page="settings" class="nav-link">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div id="homePage" class="page active">
+            <div class="container">
+                <div class="hero-section">
+                    <h2 class="hero-title">Welcome to Your Advanced Blog Platform</h2>
+                    <p class="hero-subtitle">Create, manage, and share your thoughts with powerful features</p>
+                </div>
+
+                <div class="search-filter-section">
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search posts by title, content, or tags...">
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="sortFilter" class="filter-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="title">Title (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="postsContainer" class="posts-grid"></div>
+            </div>
+        </div>
+
+        <div id="createPage" class="page">
+            <div class="container">
+                <div class="editor-container">
+                    <h2 class="page-title">Create New Post</h2>
+                    
+                    <form id="postForm" class="post-form">
+                        <input type="hidden" id="postId">
+                        
+                        <div class="form-group">
+                            <label for="postTitle">Title</label>
+                            <input type="text" id="postTitle" required placeholder="Enter post title...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="postCategory">Category</label>
+                            <input type="text" id="postCategory" placeholder="e.g., Technology, Lifestyle, Travel">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="postTags">Tags (comma separated)</label>
+                            <input type="text" id="postTags" placeholder="e.g., javascript, web development, tutorial">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="postImage">Featured Image</label>
+                            <input type="file" id="postImage" accept="image/*">
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Content (Markdown Supported)</label>
+                            <div class="editor-tabs">
+                                <button type="button" class="tab-btn active" data-tab="write">Write</button>
+                                <button type="button" class="tab-btn" data-tab="preview">Preview</button>
+                            </div>
+                            <textarea id="postContent" class="markdown-editor" placeholder="Write your post content here... Markdown is supported!"></textarea>
+                            <div id="markdownPreview" class="markdown-preview" style="display: none;"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Publish Post</button>
+                            <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="postDetailPage" class="page">
+            <div class="container">
+                <div id="postDetail" class="post-detail"></div>
+                <div id="commentsSection" class="comments-section">
+                    <h3>Comments</h3>
+                    <form id="commentForm" class="comment-form">
+                        <input type="hidden" id="commentPostId">
+                        <input type="hidden" id="commentParentId">
+                        <textarea id="commentContent" placeholder="Write a comment..." required></textarea>
+                        <button type="submit" class="btn btn-primary">Post Comment</button>
+                    </form>
+                    <div id="commentsList" class="comments-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="analyticsPage" class="page">
+            <div class="container">
+                <h2 class="page-title">Analytics Dashboard</h2>
+                <div class="analytics-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-info">
+                            <h3 id="totalPosts">0</h3>
+                            <p>Total Posts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-info">
+                            <h3 id="totalComments">0</h3>
+                            <p>Total Comments</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👁️</div>
+                        <div class="stat-info">
+                            <h3 id="totalViews">0</h3>
+                            <p>Total Views</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3 id="avgReadTime">0</h3>
+                            <p>Avg Read Time (min)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="popular-posts">
+                    <h3>Most Popular Posts</h3>
+                    <div id="popularPostsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="settingsPage" class="page">
+            <div class="container">
+                <h2 class="page-title">Settings</h2>
+                <div class="settings-section">
+                    <h3>Data Management</h3>
+                    <div class="settings-actions">
+                        <button class="btn btn-primary" id="exportBtn">Export Blog Data</button>
+                        <button class="btn btn-secondary" id="importBtn">Import Blog Data</button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;">
+                        <button class="btn btn-danger" id="clearDataBtn">Clear All Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
